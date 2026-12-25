@@ -135,6 +135,8 @@ section{padding:36px 0}
 // [English, Gujarati, Hindi]
 const T={
 navq:["Quote","ક્વોટ","कोटेशन"],
+sent:["✅ Request sent successfully. We will respond soon. Thank you!","✅ તમારી વિનંતી મોકલાઈ ગઈ. અમે જલ્દી જવાબ આપીશું. આભાર!","✅ आपका अनुरोध भेज दिया गया। हम जल्द जवाब देंगे। धन्यवाद!"],
+err:["Request could not be confirmed. Please call us.","વિનંતીની પુષ્ટિ થઈ નથી. કૃપા કરીને અમને કૉલ કરો.","अनुरोध की पुष्टि नहीं हुई। कृपया हमें कॉल करें।"],
 nav1:["Insurance","વીમો","बीमा"],
 nav2:["Companies","કંપનીઓ","कंपनियाँ"],
 nav3:["Contact","સંપર્ક","संपर्क"],
@@ -197,6 +199,9 @@ const LOGOS={
 "bajaj":"https://www.bajajgeneralinsurance.com/content/dam/revampbagic/homepage/BGIL-logo.gif",
 };
 
+// Google Apps Script web app URL. The TextMeBot key stays inside that script, never here.
+const WA_SCRIPT="";
+
 const $=id=>document.getElementById(id);
 C.forEach(([id,name,site])=>{
   const li=document.createElement("li"),m=document.createElement("div"),img=new Image();
@@ -233,17 +238,18 @@ $("form").onsubmit=async e=>{
   const d=Object.fromEntries(new FormData(e.target));
   if(d._honey)return;
   const msg=`New quote request\nName: ${d.first} ${d.last}\nMobile: ${d.mobile}\nEmail: ${d.email||"-"}\nInsurance: ${d.type}\nFor: ${d.option}`;
-  // free WhatsApp: opens with details filled in; the customer presses send
   const wa="https://wa.me/919106882918?text="+encodeURIComponent(msg);
-  const opened=window.open(wa,"_blank");
+  let opened=true;
+  if(WA_SCRIPT) fetch(WA_SCRIPT,{method:"POST",mode:"no-cors",body:new URLSearchParams({text:msg})}).catch(()=>{});
+  else opened=window.open(wa,"_blank"); // until the script URL is set
   $("send").disabled=true;state="wait";render();
   try{
     const r=await fetch("https://formsubmit.co/ajax/prahagic@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
       body:JSON.stringify({_subject:"Quote request: "+d.first+" "+d.last,_template:"table","First name":d.first,"Last name":d.last,Mobile:d.mobile,Email:d.email||"-",Insurance:d.type,For:d.option})});
     const j=await r.json();
     if(String(j.success)!=="true")throw 0;
-    state="ok";e.target.reset();
-  }catch(x){state="fail"}
+    state=WA_SCRIPT?"sent":"ok";e.target.reset();
+  }catch(x){state=WA_SCRIPT?"err":"fail"}
   $("send").disabled=false;render();
   if(!opened)location.href=wa; // popup blocked
 };
