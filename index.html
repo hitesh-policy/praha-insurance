@@ -67,6 +67,7 @@ footer h2{text-align:left}footer h2::after{margin-left:0}
 .mark img{width:100%;height:56px;object-fit:contain}
 form{margin:auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 8px 30px #123f4c1f}
 #send{width:100%;padding:13px}
+#status:not(:empty){background:var(--mist);padding:12px;border-radius:10px;text-align:center}
 @media(max-width:759px){
 .bar{padding-inline:12px}
 .logo{font-size:1.1rem}.logo img{width:36px;height:36px}
@@ -150,8 +151,8 @@ type:["Insurance type","વીમાનો પ્રકાર","बीमा क
 option:["Vehicle or plan","વાહન અથવા પ્લાન","वाहन या प्लान"],
 send:["Send request","વિનંતી મોકલો","अनुरोध भेजें"],
 wait:["Sending…","મોકલાઈ રહ્યું છે…","भेजा जा रहा है…"],
-ok:["Request sent. We will contact you soon.","વિનંતી મોકલાઈ ગઈ. અમે જલ્દી સંપર્ક કરીશું.","अनुरोध भेज दिया गया। हम जल्द संपर्क करेंगे।"],
-fail:["Email was not sent. Please send the WhatsApp message or call us.","ઇમેઇલ મોકલાયો નથી. WhatsApp મેસેજ મોકલો અથવા કૉલ કરો.","ईमेल नहीं भेजा गया। WhatsApp संदेश भेजें या कॉल करें।"],
+ok:["✅ Request sent. Please also press Send in WhatsApp. We will respond soon. Thank you!","✅ વિનંતી મોકલાઈ ગઈ. WhatsApp માં પણ Send દબાવો. અમે જલ્દી જવાબ આપીશું. આભાર!","✅ अनुरोध भेज दिया गया। WhatsApp में भी Send दबाएँ। हम जल्द जवाब देंगे। धन्यवाद!"],
+fail:["Email was not sent. Please press Send in WhatsApp or call us.","ઇમેઇલ મોકલાયો નથી. WhatsApp માં Send દબાવો અથવા કૉલ કરો.","ईमेल नहीं भेजा गया। WhatsApp में Send दबाएँ या कॉल करें।"],
 legal:["Insurance is the subject matter of solicitation. Company names and logos belong to their owners.","વીમો એ આગ્રહની વિષયવસ્તુ છે. કંપનીના નામ અને લોગો તેમના માલિકોના છે.","बीमा आग्रह की विषयवस्तु है। कंपनियों के नाम और लोगो उनके स्वामियों के हैं।"]
 };
 const O={
@@ -227,6 +228,7 @@ $("form").onsubmit=async e=>{
   const d=Object.fromEntries(new FormData(e.target));
   if(d._honey)return;
   const msg=`New quote request\nName: ${d.first} ${d.last}\nMobile: ${d.mobile}\nEmail: ${d.email||"-"}\nInsurance: ${d.type}\nFor: ${d.option}`;
+  // free WhatsApp: opens with details filled in; the customer presses send
   const wa="https://wa.me/919106882918?text="+encodeURIComponent(msg);
   const opened=window.open(wa,"_blank");
   $("send").disabled=true;state="wait";render();
@@ -238,7 +240,7 @@ $("form").onsubmit=async e=>{
     state="ok";e.target.reset();
   }catch(x){state="fail"}
   $("send").disabled=false;render();
-  if(!opened)location.href=wa; // popup blocked: open WhatsApp in this tab
+  if(!opened)location.href=wa; // popup blocked
 };
 </script>
 </body>
