@@ -50,12 +50,38 @@ footer{background:var(--navy);color:#dbe8f8;padding:36px 0 90px}
 .logo{display:flex;align-items:center;gap:8px}.logo img{border-radius:8px}
 .heroin{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:center;gap:30px}
 .heroin>div{flex:1 1 320px}.heroin>img{width:min(100%,340px);border-radius:14px}
+/* design refresh */
+:root{--grad:linear-gradient(135deg,#123f4c,#17736f 55%,#d96a12)}
+body{background:#f7faf9}
+header{box-shadow:0 2px 12px #123f4c1f}
+nav a{padding:6px 12px;border-radius:20px;white-space:nowrap}
+nav a:hover{background:var(--mist)}
+nav a[href="#quote"]{background:var(--sun)}
+.hero,footer{background:var(--grad);color:#fff}
+.btn{border-radius:30px}
+h2{text-align:center}
+h2::after{content:"";display:block;width:56px;height:4px;margin:8px auto 0;border-radius:4px;background:var(--sun)}
+footer h2{text-align:left}footer h2::after{margin-left:0}
+.prod,.prod.main{border-radius:14px}
+.cos li{border-radius:14px;box-shadow:0 3px 10px #123f4c14}
+.mark img{width:100%;height:56px;object-fit:contain}
+form{margin:auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 8px 30px #123f4c1f}
+#send{width:100%;padding:13px}
+@media(max-width:759px){
+.bar{padding-inline:12px}
+.logo{font-size:1.1rem}.logo img{width:36px;height:36px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:.9rem}
+nav a{padding:5px 2px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+html{scroll-padding-top:120px}
+section{padding:36px 0}
+.cos{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
 <header><div class="bar">
   <a class="logo" href="#top"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyfNOBpgPtWhZaRf3aq8cO2NuQ7nAI/ma9xJs+TnKMVeTsUxzTuBznFdHaeGE4N3dMxP8ADEMD8z/hWgtroumfM628bDoZTub9eatU31POq46mtIptnLWlleXRHkW0jj+9jA/M8Vr2nhq6cZuJo4R6L85/oKuXPiSyi+WCOWcjocbV/X/Cs248R6hIcQ+VAPRV3H8zSfIutzklPGVfhiorz/r9Ca58NX8fzQPFOvpna35Hj9ay7q0urU4ubaWH3dSB+fSta08U3kZAnghmXuRlD/h+lbdj4o0qYbbgS2+eoddy/mP8K5ak0tUhKWLhpON15f1+hxK04V6INI8PauhaGO3cn+O2faw/Af1FZ954FJy1jf8A0SdP6j/CuGWNpxdpOxvCqpbqxxopwrS1Pw/q2mxmW6tD5K9ZUYMg+uOn41nD3p+2jNXi7mnKZINdtBcNaeGYrlVVmS3UhW6GuIHWuwuM/wDCHD/r2X+letTdrnXjop8i8zCu9a1G5yGuWjU/wx/KP05qlnJJPJPc9aZSisnK+5sqcY/CrEgpfemDinrWcpEtDx9aUdMU3rWp4bXSpNUjj1hLhrdyFBhbGGJ4zxkj6c1zV6qpQc2r27ERp88lEoRlllVoywkB+Urw34Y5roYda8UaRHCZ3uFhkB8tbuPcGA64z83cd69O0zSdN0wbbKyggP8AeVfmP1Y8/rXn/wAVZzJ4hhgyf3NsvU92JP8ALFfNYbOoZhiPYxp+7q7v+v1O7EZY8PS55PU6DxFO954Ae8kVVea3ikYL0BLL0rzceleiaoP+LXxnH/LnD/Na87HWtcsqXpzXaT/Q5KtDkaRkCuxn/wCRMH/Xsv8ASuNHWu0mH/FE5/6dV/pX11OW48atYepx5o5z1pDSj1FYOR0OI4Gnr0yTUea3NA8N6prLK8EPk25PNxKCE/Du34Vz18TSoRc6krIIUZVZcsFdmZBHJNMkUMbySOQERRksfQDvXp3gbwkNMKahqKK991jj6iH/ABb37dvWptM07QPCFr9oubhROwwZ5R+8f2RR0HsPxNVE1LW/F8zWujRvp2mZ2zXcn3iO4GO/sPxIr4zMs0rY6DjR9yl1k9L+n+S1Z7eFy+GHknU96fSK/r8TR1nxlp+m6pHaLG1zGr7LqaPkQ5HAH95uMkegPeuA8YXkd94nv7mF1eMybY2U5DKoCgj8q6v4iaTZaL4Q0+ysoyqC7yzH70jeW3zMfX+Vefr0q8io4b2f1mjfqteuu/ltsc+bOtGfsKluj9NNj0vVB/xa2P8A684f5rXnIHNekauGHwsiz1+xw/zWvN1HNPJqt6dX/G/0JzHD8s4f4UYo68V3Ojr9s8FNEAXPkyR49xnA/lXCgcV2Hw8uxvuNPYjJ/fRg9+zD+X619qp2ODFU+aKa6O5yaYYjnAPetizsdGOHvdd2DGSkFpIzfTLACq/iCwbTdXmtiCEzviOOqHp+XT8K7D4aWFjdaPdPd2VtcOLnaGljDEDYvHNeXmWK+r0XUu/lb9UzvwVD29RQVvnf9GjPsdU8H6YqvbaVeahcDo91tGD64zgflWjD4i8V+IGaLRLJLaIHa0q87c9i7cD8BVz4g6bp1r4Yea10+1gkE0aho4gpwW55FS/CDjQ7vPP+lf8Asgr5nEYihLBvGKHNJO3vNv8ADY9ilhqqxSwzlZNX91WMPxV4Zm0rRV1PUL97zUJp1RjklVBVieTyTwPQe1dn8KOfCEftcS/+hVR+K/8AyLUAzn/S0/8AQXq98KP+RRT/AK+Zf514+Y4upicmVSo9ec9DAYOFDNXTgtOUg+MP/IAsv+vv/wBkavLwODgZOK9P+L/OhWX/AF9f+yNXGeB9LOq+IreIrmCEiab02qeB+JwK78gxMcPlXtJ7Lmf4nBneFdbM/Zx3dvyO18a50/wDDZMRvZYIOfYAnH/fNeagcV2nxW1AS39tpiN/qFMsvP8AE3Qfl/OuNUVrkcZQwanLeTb+8xzeMZYtwjtFJGAucVa0+7lsbyK6gOJIm3AHofUH2IyPxqqKcK+2kzyXE9I1axt/FGhRXdkQJ1BaIk45/ijb8f1we9P+GKvDpV5HIjI63eGVhgghBwRXG+GNcm0e5P3pLaT/AFsef/Hh7j9a9J068trqL7VaMjpNgllGNxAxz7gcc18xnU6lOg6bV4vZnt5PRhOspReq3RU+JJz4Uk/67xf+hVH8Iz/xJLsd/tX/ALIKb8QXDeF5Bk/6+L/0Kk+E5xo93n/n5/8AZBXg1H/wiyX979UezGn/AMK8F/d/zLnxWIPhqD/r7X/0Fqu/Ck/8Uig/6eJf51nfFIg+HYDn/l7X/wBBarvwvbHhRB/08S/zrzq2uRr/ABnbRp2ztr+4J8VopLjSdPt4I2llkvNqIoyWJRuBU+kWlp4L8My3F2Ve4bDS7T/rHx8sa+w/xNbWo3lnY2pvb50jjhyQ5GSCRjC+56YFeVeKdeuNdvhIwMdtFkQQ5zt9z/tH/wCtUZVSrY6hHC7Uou8n312/r17BmkqOAryxN71ZK0V283/X6mfe3M99eTXdy++aZy7n3P8ASmjpTFFSqK+zk1FWjsfIQg5O8tznRSim04Z7ivomziaHr1q9pGp3emT+bayYB++h5Vx7j+tUOM808D3rGrGNSLjNXTCEpU5KUHZo9G0zWdL163+yXSIHfG63lPDH/ZPf+dbWgafa6TFNFaGQRyyeZtds7TgDAP4d68hX9a6LRvFOo2G1J/8AS4BxtkPzAezf45r5PMcjq8jWGl7r+y3+X9fM+ry/PqPOnioe8vtL9V/Xoei6zp1trFrFbXRkEaSiQhDgsQCMZ7DntVK/1/RfDdp9is40aRPu28J4U+rN2/U1xOreKtTvw0cb/ZIDwUiPzEe7dfyxWMK48Jw/UcFHFS91fZT/ADf9eprjeIaSm5YSHvPTma/Jf5/caWs6vfaxdCa9lyF+5GvCR/Qf161VSo0HfFSpX0ChClBQgrJHzt51Zuc3dvqSKPwp6CmqO1SoMdeK5akjupUz/9k=" alt="" width="44" height="44">Praha Enterprise</a>
-  <nav><a href="#products" data-i="nav1"></a><a href="#companies" data-i="nav2"></a><a href="#quote" data-i="quote"></a><a href="#contact" data-i="nav3"></a></nav>
+  <nav><a href="#products" data-i="nav1"></a><a href="#companies" data-i="nav2"></a><a href="#quote" data-i="navq"></a><a href="#contact" data-i="nav3"></a></nav>
   <select id="lang" aria-label="Language"><option value="0">English</option><option value="1">ગુજરાતી</option><option value="2">हिन्दी</option></select>
 </div></header>
 
@@ -102,6 +128,7 @@ footer{background:var(--navy);color:#dbe8f8;padding:36px 0 90px}
 <script>
 // [English, Gujarati, Hindi]
 const T={
+navq:["Quote","ક્વોટ","कोटेशन"],
 nav1:["Insurance","વીમો","बीमा"],
 nav2:["Companies","કંપનીઓ","कंपनियाँ"],
 nav3:["Contact","સંપર્ક","संपर्क"],
@@ -157,14 +184,21 @@ universal-sompo|Universal Sompo General Insurance|universalsompo.com
 zuno|Zuno General Insurance|zunoinsurance.com
 zurich-kotak|Zurich Kotak General Insurance|zurichkotak.com`.split("\n").map(s=>s.split("|"));
 
+// Paste official logo image links here: "id":"https://..."
+const LOGOS={
+"national":"https://thumb.wikimedia.org/wikipedia/en/thumb/0/0a/National_Insurance_Company.svg/1280px-National_Insurance_Company.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+"digit":"https://d2h44aw7l5xdvz.cloudfront.net/assets/logos/digit.svg",
+"bajaj":"https://www.bajajgeneralinsurance.com/content/dam/revampbagic/homepage/BGIL-logo.gif",
+};
+
 const $=id=>document.getElementById(id);
 C.forEach(([id,name,site])=>{
   const li=document.createElement("li"),m=document.createElement("div"),img=new Image();
   m.className="mark";m.textContent=name.replace("The ","").split(" ").slice(0,2).map(w=>w[0]).join("");
-  img.alt="";img.onload=()=>m.replaceChildren(img);
+  img.alt="";img.onload=()=>{if(!img.src.includes("s2/favicons")||img.naturalWidth>=32)m.replaceChildren(img)};
   // your own logos/<id>.png first, else the icon from the company website
   img.onerror=()=>{img.onerror=null;img.src=`https://www.google.com/s2/favicons?domain=${site}&sz=128`};
-  img.src=`logos/${id}.png`;
+  img.src=LOGOS[id]||`logos/${id}.png`;
   li.append(m,name);$("cos").append(li);
 });
 
