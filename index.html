@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -213,8 +213,8 @@ C.forEach(([id,name,site])=>{
   li.append(m,name);$("cos").append(li);
 });
 
-let L=0,state="";
-try{L=+localStorage.getItem("lang")||0}catch(e){}
+let L=1,state=""; // 1 = Gujarati
+try{L=+(localStorage.getItem("lang")??1)}catch(e){}
 function options(){
   const i=$("option").selectedIndex;
   $("option").replaceChildren(...O[$("type").value].map(o=>new Option(o[L],o[0])));
