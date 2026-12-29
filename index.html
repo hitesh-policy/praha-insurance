@@ -213,10 +213,16 @@ const $=id=>document.getElementById(id);
 C.forEach(([id,name,site])=>{
   const li=document.createElement("li"),m=document.createElement("div"),img=new Image();
   m.className="mark";m.textContent=name.replace("The ","").split(" ").slice(0,2).map(w=>w[0]).join("");
-  img.alt="";img.onload=()=>{if(!img.src.includes("s2/favicons")||img.naturalWidth>=32)m.replaceChildren(img)};
-  // your own logos/<id>.png first, else the icon from the company website
-  img.onerror=()=>{img.onerror=null;img.src=`https://www.google.com/s2/favicons?domain=${site}&sz=128`};
-  img.src=LOGOS[id]||`logos/${id}.png`;
+ 
+  img.onload=()=>{
+    if(img.naturalWidth > 0) m.replaceChildren(img);
+  };
+  img.onerror=()=>{
+    img.onerror=null;
+    m.textContent=name.replace("The ","").split(" ").slice(0,2).map(w=>w[0]).join("");
+  };
+  img.src=LOGOS[id]||`https://www.google.com/s2/favicons?domain=${site}&sz=128`;
+
   li.append(m,name);$("cos").append(li);
 });
 
